@@ -1,0 +1,16 @@
+{
+  "name": "OMSI2 模组站 · 玩家上传与更新",
+  "short_name": "OMSI2模组站",
+  "description": "玩家上传、检索、体检与覆盖升级 openOMSI / OMSI 2 模组",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f7fa",
+  "theme_color": "#12263f",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

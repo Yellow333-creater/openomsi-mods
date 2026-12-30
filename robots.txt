@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yellow333-creater.github.io/openomsi-mods/sitemap.xml

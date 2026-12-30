@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#12263f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OMSI2模组站">
+  <meta name="description" content="openOMSI 模组站收录 OMSI 2 / openOMSI 的地图、车辆、涂装、景物与样条模组，支持在线搜索、ZIP 本地体检、缺失依赖校验、已装版本记录与更新提醒，手机和电脑都能用。">
+  <meta name="keywords" content="OMSI2模组,OMSI2模组下载,openOMSI,OMSI2地图,OMSI2车辆,OMSI2涂装,巴士模拟模组,OMSI2模组安装">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://yellow333-creater.github.io/openomsi-mods/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="openOMSI 模组站">
+  <meta property="og:title" content="openOMSI 模组站 · OMSI2 模组下载、依赖体检与自动更新">
+  <meta property="og:description" content="收录 OMSI 2 / openOMSI 地图、车辆、涂装、景物与样条模组，支持搜索、ZIP 本地体检、依赖校验、已装记录与更新提醒。">
+  <meta property="og:url" content="https://yellow333-creater.github.io/openomsi-mods/">
+  <meta property="og:image" content="https://yellow333-creater.github.io/openomsi-mods/icon-512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="openOMSI 模组站 · OMSI2 模组下载、依赖体检与自动更新">
+  <meta name="twitter:description" content="收录 OMSI 2 / openOMSI 地图、车辆、涂装、景物与样条模组，支持搜索、ZIP 本地体检、依赖校验与更新提醒。">
+  <title>openOMSI 模组站 · OMSI2 模组下载、依赖体检与自动更新</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://yellow333-creater.github.io/openomsi-mods/#website",
+        "name": "openOMSI 模组站",
+        "alternateName": "OMSI2 模组站",
+        "url": "https://yellow333-creater.github.io/openomsi-mods/",
+        "description": "OMSI 2 / openOMSI 模组下载、依赖体检与自动更新站点",
+        "inLanguage": "zh-CN",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://yellow333-creater.github.io/openomsi-mods/#home",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://yellow333-creater.github.io/openomsi-mods/#org",
+        "name": "openOMSI 模组站",
+        "url": "https://yellow333-creater.github.io/openomsi-mods/",
+        "logo": "https://yellow333-creater.github.io/openomsi-mods/icon-512.png"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://yellow333-creater.github.io/openomsi-mods/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "openOMSI 模组站是什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "openOMSI 模组站是面向 OMSI 2 与 openOMSI 玩家的模组库，收录地图、车辆、涂装、景物与样条模组，可在线搜索、下载、做 ZIP 体检和依赖校验，并记录已安装版本。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "OMSI2 模组怎么安装到 openOMSI？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在 openOMSI 启动器的 Mods 页点 Choose archive 选中下载的 ZIP / 7z / rar，或把压缩包放进 Mods 文件夹，启动器会自动安装到独立 content folder，不会改动原版 OMSI 2 目录。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ZIP 体检和依赖校验会上传我的文件吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。ZIP 体检和缺失依赖校验都在浏览器本地完成，文件不会离开你的设备。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "模组怎么更新？会覆盖原版 OMSI 2 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "登录后标记已装版本，作者发布新版时页面会弹出更新提示，点一下即可覆盖更新。openOMSI 使用独立 content folder，不会写入原版 OMSI 2 目录。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "怎么发布自己的 OMSI2 模组？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "注册登录后进入上架模组页，选择模组 ZIP、上传封面图并填写名称、分类、版本与依赖，点发布到云端模组库即可，玩家端马上能看到。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" data-nav="home" aria-label="openOMSI 模组站首页">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-text">openOMSI <strong>模组站</strong></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a href="#home" data-nav="home" class="active">模组库</a>
+        <a href="#check" data-nav="check">依赖校验</a>
+        <a href="#upload" data-nav="upload">上架模组</a>
+        <a href="#about" data-nav="about">安装指南</a>
+        <a href="#me" data-nav="me">我的模组</a>
+      </nav>
+      <div class="header-actions">
+        <span class="badge badge-info" id="cloudBadge" title="正在检测云端连接">连接中…</span>
+        <button type="button" class="btn btn-sm auth-entry" id="headerAuthBtn">登录 / 注册</button>
+        <a href="#about" data-nav="about" class="btn btn-ghost btn-sm">怎么装</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice-banner" role="status">
+    <div class="container notice-inner">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <p><strong>openOMSI 专版：</strong>ZIP / 7z / rar 直接交给 openOMSI 启动器安装，不用手动拆目录、不改动原版 OMSI 2。本页的 ZIP 体检与依赖校验可直接使用，文件不会离开你的设备。</p>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="container" style="padding:16px 0">
+      <div class="card pad-lg">
+        <strong>需要启用 JavaScript</strong>
+        <p>本站的搜索、ZIP 体检与下载交互需要 JavaScript。你也可以直接查看 <a href="./mods/">全部模组列表</a> 或 <a href="./sitemap.xml">站点地图</a>。</p>
+      </div>
+    </div>
+  </noscript>
+
+  <main>
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">为 openOMSI 玩家整理</p>
+            <h1>模组包直接装<br>不用再手动拆目录</h1>
+            <p class="hero-desc">openOMSI 使用独立的 content folder，启动器可直接读取 ZIP / 7z / rar。这里收录适配 openOMSI 的地图、车辆与景物，并附上依赖体检结果。</p>
+            <div class="hero-actions">
+              <a href="#about" data-nav="about" class="btn btn-primary">三步安装说明</a>
+              <a href="#check" data-nav="check" class="btn btn-outline">校验缺失依赖</a>
+            </div>
+          </div>
+          <div class="hero-panel" aria-hidden="true">
+            <div class="panel-row"><span class="panel-label">1 · Choose archive</span><span class="panel-tag ok">直接读 ZIP</span></div>
+            <div class="panel-row"><span class="panel-label">2 · Mods/ 文件夹</span><span class="panel-tag ok">放入即安装</span></div>
+            <div class="panel-row"><span class="panel-label">3 · content/</span><span class="panel-tag info">不碰原版目录</span></div>
+            <div class="panel-row"><span class="panel-label">global.cfg</span><span class="panel-tag warn">UTF-16LE 校验</span></div>
+            <div class="panel-foot">目录映射 · 编码 · 缺失对象 · 覆盖冲突</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>模组库</h2>
+            <p class="muted" id="modsIntro">正在读取云端模组库…</p>
+          </div>
+          <span class="badge badge-muted" id="modsCount">加载中</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chips" id="categoryChips" role="group" aria-label="模组分类">
+            <button class="chip active" data-cat="all">全部</button>
+            <button class="chip" data-cat="map">地图</button>
+            <button class="chip" data-cat="vehicle">车辆</button>
+            <button class="chip" data-cat="scenery">景物</button>
+            <button class="chip" data-cat="spline">样条</button>
+            <button class="chip" data-cat="repaint">涂装</button>
+            <button class="chip" data-cat="tool">工具</button>
+          </div>
+          <div class="filter-inputs">
+            <label class="search-wrap">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><line x1="13" y1="13" x2="18" y2="18"/></svg>
+              <input type="search" id="searchInput" placeholder="搜索模组名称、作者、前置依赖…" aria-label="搜索模组">
+            </label>
+            <select id="sortSelect" aria-label="排序方式">
+              <option value="new">最新收录</option>
+              <option value="name">名称排序</option>
+              <option value="downloads">下载最多</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mod-grid" id="modGrid"><!-- SEO_SNAPSHOT_START --><article class="mod-card"><div class="mod-thumb has-cover vehicle"><img src="https://ioaeeocpvolnilggmvfl.supabase.co/storage/v1/object/public/mod-files/255b8fb8-6a0e-4dd4-b1ba-70aa09976e7d/mod-my9nnnvn/cover/QQ20261230-124551.png" alt="吉利C8E升级版 封面" loading="lazy"><span class="sample-tag">可下载</span></div><div class="mod-body"><div class="mod-meta"><span>车辆</span><span>·</span><span>v1.0</span><span>·</span><span>-</span></div><h3 class="mod-title">吉利C8E升级版</h3><p class="mod-desc"></p></div><div class="mod-foot"><span>SImoYou默 · 4 次</span><a href="mods/mod-my9nnnvn.html">查看详情</a></div></article><!-- SEO_SNAPSHOT_END --></div>
+        <p class="empty-state" id="emptyState" hidden>没有匹配的模组，换个关键词或分类试试。</p>
+      </div>
+
+      <div class="container section narrow" id="faq">
+        <div class="section-head">
+          <div>
+            <h2>常见问题</h2>
+            <p class="muted">关于 openOMSI 模组安装、体检、更新与发布的说明。</p>
+          </div>
+        </div>
+        <div class="card pad-lg faq-list">
+          <details open>
+            <summary>openOMSI 模组站是什么？</summary>
+            <p>openOMSI 模组站是面向 OMSI 2 与 openOMSI 玩家的模组库，收录地图、车辆、涂装、景物与样条模组，可在线搜索、下载、做 ZIP 体检和依赖校验，并记录已安装版本。</p>
+          </details>
+          <details>
+            <summary>OMSI2 模组怎么安装到 openOMSI？</summary>
+            <p>在 openOMSI 启动器的 Mods 页点 <code>Choose archive</code> 选中下载的 ZIP / 7z / rar，或把压缩包放进 Mods 文件夹，启动器会自动安装到独立 content folder，不会改动原版 OMSI 2 目录。</p>
+          </details>
+          <details>
+            <summary>ZIP 体检和依赖校验会上传我的文件吗？</summary>
+            <p>不会。ZIP 体检和缺失依赖校验都在浏览器本地完成，文件不会离开你的设备。</p>
+          </details>
+          <details>
+            <summary>模组怎么更新？会覆盖原版 OMSI 2 吗？</summary>
+            <p>登录后标记已装版本，作者发布新版时页面会弹出更新提示，点一下即可覆盖更新。openOMSI 使用独立 content folder，不会写入原版 OMSI 2 目录。</p>
+          </details>
+          <details>
+            <summary>怎么发布自己的 OMSI2 模组？</summary>
+            <p>注册登录后进入「上架模组」页，选择模组 ZIP、上传封面图并填写名称、分类、版本与依赖，点「发布到云端模组库」即可，玩家端马上能看到。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-check" class="view">
+      <div class="container section narrow">
+        <div class="section-head">
+          <div>
+            <h2>缺失依赖校验器</h2>
+            <p class="muted">把 openOMSI 报错里的文件路径，或 <code>logfile.txt</code> / Troubleshooting 的片段粘进来，本地定位疑似缺失的对象包与样条包。</p>
+          </div>
+        </div>
+        <div class="card pad-lg">
+          <label class="field-label" for="logInput">粘贴日志 / 缺失文件路径</label>
+          <textarea id="logInput" rows="7" placeholder="例如：&#10;File not found: Sceneryobjects\OMSI\S_Wuppertal_Busstop.sco&#10;Couldn't find spline: Splines\City_StraightTram.sli&#10;global.cfg: Maps\Wuppertal\global.cfg"></textarea>
+          <div class="check-actions">
+            <button class="btn btn-primary" id="checkLogBtn">开始分析</button>
+          </div>
+          <div class="result-box" id="checkResult" hidden></div>
+        </div>
+        <div class="card pad-lg" style="margin-top:16px">
+          <label class="field-label">或选择本地模组 ZIP 做体检</label>
+          <label class="dropzone compact" for="checkZipInput" id="checkZipDrop">
+            <input type="file" id="checkZipInput" accept=".zip" hidden>
+            <strong>点击选择或拖入 ZIP 文件</strong>
+            <span>仅在浏览器本地解压分析，不会上传</span>
+          </label>
+          <div class="result-box" id="checkZipResult" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-upload" class="view">
+      <div class="container section narrow">
+        <div class="section-head">
+          <div>
+            <h2>上架模组（站长工作台）</h2>
+            <p class="muted">上传 ZIP、填写信息，登录后一键发布到云端模组库，玩家端马上就能看到。</p>
+          </div>
+        </div>
+        <div class="login-callout" id="uploadLoginCallout" hidden>
+          <div>
+            <strong>登录后即可发布到云端模组库</strong>
+            <p class="muted">上传 ZIP、填写信息、点一下「发布到云端模组库」，玩家端立即看到。</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="uploadLoginBtn">登录 / 注册</button>
+        </div>
+        <form id="uploadForm" class="card pad-lg" novalidate>
+          <label class="dropzone" for="zipInput" id="zipDrop">
+            <input type="file" id="zipInput" accept=".zip" hidden>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V10m0 0-8 8m8-8 8 8"/><path d="M8 32v8h32v-8"/></svg>
+            <strong id="dropTitle">点击选择或拖入模组 ZIP</strong>
+            <span id="dropSub">支持 .zip 本地体检（.7z / .rar 可直接上架，但无法在浏览器内解析）</span>
+          </label>
+
+          <div class="cover-field">
+            <label class="field-label" for="coverInput">封面图（可选）<span class="field-note">建议 16:9 横图，JPG / PNG / WebP，≤ 3 MB，会显示在模组卡片和详情页</span></label>
+            <div class="cover-row">
+              <div class="cover-preview" id="coverPreview" hidden><img id="coverPreviewImg" alt="封面预览"></div>
+              <div class="cover-controls">
+                <input id="coverInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                <button type="button" class="btn btn-outline btn-sm" id="coverRemoveBtn" hidden>移除封面</button>
+                <span class="form-hint" id="coverHint"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="modTitle">模组名称</label>
+              <input id="modTitle" type="text" placeholder="例如：Wuppertal 地图扩展包">
+            </div>
+            <div class="field">
+              <label class="field-label" for="modCat">分类</label>
+              <select id="modCat">
+                <option value="map">地图 (maps)</option>
+                <option value="vehicle">车辆 (Vehicles)</option>
+                <option value="scenery">景物 (Sceneryobjects)</option>
+                <option value="spline">样条 (Splines)</option>
+                <option value="repaint">涂装 (Repaint)</option>
+                <option value="tool">工具 / 脚本</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="modVersion">模组版本</label>
+              <input id="modVersion" type="text" placeholder="v1.2">
+            </div>
+            <div class="field">
+              <label class="field-label" for="modSize">文件大小</label>
+              <input id="modSize" type="text" placeholder="自动从 ZIP 读取，可手动修改">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="modDesc">模组简介</label>
+            <textarea id="modDesc" rows="2" placeholder="一句话说明内容、适用地图或车辆"></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="modDeps">前置依赖 / 所需原版 DLC（每行一个，可留空）</label>
+            <textarea id="modDeps" rows="2" placeholder="例如：OMSI 2 - Wuppertal&#10;OMSI 2 - Stadtbus OSD Van Hool"></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="modUrl">模组下载链接（蓝奏云 / GitHub Release 等）</label>
+            <input id="modUrl" type="text" placeholder="https://www.lanzoux.com/... 或 Release 附件直链">
+            <p class="form-hint" style="margin-top:6px">蓝奏云免费、国内不限速、玩家免登录下载（免费账号单文件 ≤100 MB，大包可压缩分卷）；留空则生成「待补链接」条目。</p>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="licenseCheck">
+            <span>我确认拥有该模组的发布授权，未打包分发任何商业 DLC 文件，并已注明原作者。</span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="publishBtn">生成上架条目</button>
+            <button type="button" class="btn btn-outline" id="clearUploadBtn">重置</button>
+          </div>
+          <p class="form-hint" id="formHint">选择 ZIP 后即可查看本地体检报告。</p>
+        </form>
+
+        <div class="card pad-lg" id="reportCard" hidden style="margin-top:16px">
+          <div class="section-head compact-head">
+            <h3>本地体检报告</h3>
+            <span class="badge badge-info" id="reportFileBadge"></span>
+          </div>
+          <div id="reportContent"></div>
+        </div>
+
+        <div class="card pad-lg" id="entryCard" hidden style="margin-top:16px">
+          <div class="section-head compact-head">
+            <h3>上架条目（JSON）</h3>
+            <button class="btn btn-outline btn-sm" id="copyEntryBtn">复制</button>
+          </div>
+          <pre class="json-box" id="entryPreview"></pre>
+          <div class="form-actions" id="cloudPublishActions" hidden style="margin-top:12px">
+            <button type="button" class="btn btn-primary" id="publishCloudBtn">发布到云端模组库</button>
+            <span class="form-hint" id="publishCloudHint">登录后可直接上传 ZIP 并上架，玩家端立即看到。</span>
+          </div>
+          <p class="form-hint" id="entryHint">登录后点「发布到云端模组库」即可上架；也可以复制这段 JSON 备份。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-about" class="view">
+      <div class="container section narrow">
+        <div class="section-head"><div><h2>openOMSI 安装指南</h2><p class="muted">openOMSI 使用独立的 content folder，永远不会写入你的 OMSI 2 目录；删除模组副本即可恢复原版文件。</p></div></div>
+        <div class="card pad-lg">
+          <h3>三种安装方式（任选其一）</h3>
+          <ol class="doc-list">
+            <li><strong>启动器直接选包</strong>：打开 openOMSI 启动器的 <code>Mods</code> 页 → <code>Choose archive</code> 或 <code>Choose folder</code>，选中下载的 <code>.zip</code> / <code>.7z</code> / <code>.rar</code>；也可以直接把文件拖进启动器窗口。</li>
+            <li><strong>放进 Mods 文件夹</strong>：把下载包复制到启动器 Mods 页显示的 <code>Mods</code> 文件夹，复制完成后启动器会自动安装。</li>
+            <li><strong>手动放 content folder</strong>：按下面的目录表解压到 content folder（一般在游戏旁边，或 <code>~/.openomsi/content</code>），启动器会优先读取这里。</li>
+          </ol>
+          <p class="muted">提示：适合 openOMSI 的 ZIP 可以<strong>不解压</strong>直接放入 <code>Archives</code> 文件夹使用；若涂装对应的车辆还没装，会自动进入「Waiting for their bus」，等车辆装好后自动安装。</p>
+        </div>
+        <div class="card pad-lg" style="margin-top:16px">
+          <h3>content folder 目录结构</h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>目录</th><th>内容</th></tr></thead>
+              <tbody>
+                <tr><td><code>maps/</code></td><td>地图、瓦片、global.cfg</td></tr>
+                <tr><td><code>Vehicles/</code></td><td>车辆模型与涂装</td></tr>
+                <tr><td><code>Sceneryobjects/</code></td><td>建筑、站牌等 .sco 对象</td></tr>
+                <tr><td><code>Splines/</code></td><td>道路、轨道等 .sli 样条</td></tr>
+                <tr><td><code>Texture/ · Fonts/</code></td><td>贴图与字体</td></tr>
+                <tr><td><code>HOFs/</code></td><td>车辆共享的 depot 文件（.hof）</td></tr>
+                <tr><td><code>Archives/</code></td><td>可以直接读取的 OMSI 格式 ZIP</td></tr>
+                <tr><td><code>Plugins/ · Drivers/ · Weather/</code></td><td>插件、司机与天气</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted">同名文件以 content folder 为准；在「Installed mods」里可随时关闭（switch off）或删除某个模组。openOMSI 仍需要你本地有一份原始 OMSI 2 安装，本站不提供原版内容。</p>
+        </div>
+        <div class="card pad-lg" style="margin-top:16px">
+          <h3>发布规范与版权提醒</h3>
+          <ul class="doc-list">
+            <li>只登记「需要哪个原版 DLC」，不得打包分发商业 DLC 的原文件。</li>
+            <li>转载或整合前须取得原作者授权，并在详情页注明来源与许可。</li>
+            <li>上传包内不要包含 <code>__MACOSX</code>、可执行文件或绝对路径。</li>
+            <li>联机时由房主通过启动器安装的地图/车辆会自动传给加入的玩家。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="view-me" class="view">
+      <div class="container section narrow">
+        <div class="section-head">
+          <div>
+            <h2>我的模组与更新</h2>
+            <p class="muted">作者发布新版时弹出更新提示，点一下覆盖升级，不用删旧模组、不动 OMSI 2 原版目录。</p>
+          </div>
+          <span class="badge badge-warn" id="cloudStatePill">云服务待开通</span>
+        </div>
+
+        <div class="card pad-lg">
+          <div class="me-account">
+            <div class="avatar" aria-hidden="true">?</div>
+            <div class="me-account-copy">
+              <strong id="meAccountTitle">未登录</strong>
+              <span class="badge badge-owner" id="meOwnerBadge" hidden>站长</span>
+              <p class="muted" id="meAccountSub">登录后可上传模组、同步已装版本并接收更新提醒</p>
+            </div>
+            <button class="btn btn-primary" id="meLoginBtn" disabled>登录 / 注册</button>
+          </div>
+        </div>
+
+        <div class="card pad-lg" style="margin-top:16px">
+          <div class="section-head compact-head">
+            <h3>已装模组与更新提醒</h3>
+            <button class="btn btn-outline btn-sm" id="meCheckUpdates" disabled>检查更新</button>
+          </div>
+          <div id="meInstalledList" class="me-list"></div>
+          <div class="cloud-hint" id="meCloudHint">正在检测云端连接…</div>
+        </div>
+
+        <div class="card pad-lg" style="margin-top:16px">
+          <h3>手机与电脑通用</h3>
+          <div class="device-grid">
+            <div class="device-card"><strong>手机</strong><p>浏览器打开后可「添加到主屏幕 / 安装应用」，像原生 App 一样全屏使用。</p></div>
+            <div class="device-card"><strong>电脑</strong><p>Windows 桌面壳（Electron）直接打开同一套界面，也支持浏览器访问。</p></div>
+            <div class="device-card"><strong>同步</strong><p>账号、模组文件与版本记录统一存云端，两端登录同一账号即可同步。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-tabs" id="mobileTabs" aria-label="底部导航">
+    <a href="#home" data-nav="home" class="active"><span>▦</span>模组库</a>
+    <a href="#upload" data-nav="upload"><span>↑</span>上传</a>
+    <a href="#check" data-nav="check"><span>✓</span>体检</a>
+    <a href="#me" data-nav="me"><span>◎</span>我的</a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>openOMSI 模组站 · 站长自营</span>
+      <span>本地解析不上传文件 · 模组版权归原作者所有</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="analyzer.js?v=9"></script>
+  <script src="supabase-config.js?v=9"></script>
+  <script src="cloud.js?v=9"></script>
+  <script src="app.js?v=9"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+          try { reg.update(); } catch (e) {}
+        }).catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

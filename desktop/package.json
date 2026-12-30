@@ -1,0 +1,27 @@
+{
+  "name": "omsi2-mods-desktop",
+  "productName": "OMSI2模组站",
+  "version": "1.0.0",
+  "description": "OMSI2 模组站 Windows 桌面壳（与手机 PWA 共用同一套界面）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "org.openomsi.modhub",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "package.json"],
+    "extraResources": [
+      { "from": "../", "to": "web", "filter": ["index.html", "styles.css", "app.js", "analyzer.js", "supabase-config.js", "cloud.js", "mods.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "sw.js"] }
+    ],
+    "win": {
+      "target": [{ "target": "portable", "arch": ["x64"] }],
+      "artifactName": "OMSI2-ModHub-${version}.exe"
+    }
+  }
+}
