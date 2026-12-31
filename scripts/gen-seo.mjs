@@ -26,6 +26,27 @@ function esc(s) {
 function fmtSize(s) { return s ? String(s) : '-'; }
 function fmtDate(d) { return d ? String(d).slice(0, 10) : ''; }
 function safeFile(id) { return String(id || 'mod').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'mod'; }
+function cleanDownloadUrl(raw, desc) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const m = s.match(/(?:https?:\/\/|www\.)[^\s<>"'`“”‘’（）()\[\]【】《》]+/i);
+  if (!m) return '';
+  let u = m[0];
+  const cjk = u.search(/[\u3400-\u9fff]/);
+  if (cjk > 0) u = u.slice(0, cjk);
+  u = u.replace(/[.,;:!?。，、；：！？&]+$/, '');
+  if (/^www\./i.test(u)) u = 'https://' + u;
+  try {
+    const p = new URL(u);
+    if (p.protocol !== 'http:' && p.protocol !== 'https:') return '';
+    if (p.hostname.indexOf('.') < 0) return '';
+    if (/^(pan|yun)\.baidu\.com$/i.test(p.hostname) && !p.searchParams.get('pwd')) {
+      const code = (String(desc || '').match(/(?:提取码|密码)\s*[:：]?\s*([a-z0-9]{4})\b/i) || [])[1];
+      if (code) u += (u.indexOf('?') < 0 ? '?pwd=' : '&pwd=') + code.toLowerCase();
+    }
+    return u;
+  } catch (e) { return ''; }
+}
 
 function parseConfig() {
   const txt = fs.readFileSync(path.join(ROOT, 'supabase-config.js'), 'utf8');
@@ -69,7 +90,7 @@ async function fetchMods(cfg) {
     downloads: Number(r.downloads) || 0,
     createdAt: r.created_at || '',
     coverUrl: r.cover_path ? cfg.url + '/storage/v1/object/public/mod-files/' + r.cover_path : '',
-    downloadUrl: r.download_url || (r.file_path ? cfg.url + '/storage/v1/object/public/mod-files/' + r.file_path : '')
+    downloadUrl: cleanDownloadUrl(r.download_url, r.desc) || (r.file_path ? cfg.url + '/storage/v1/object/public/mod-files/' + r.file_path : '')
   }));
 }
 

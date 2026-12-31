@@ -61,6 +61,11 @@
     return { url: url, changed: url !== s, count: found.length };
   }
 
+  /** 展示/点击链接时始终用精简后的地址，兼容数据库里的历史脏数据 */
+  function downloadHref(raw) {
+    return extractCleanUrl(raw).url || '';
+  }
+
   /** 实时显示精简后的链接，失焦时自动回填输入框 */
   function bindUrlCleaner() {
     const input = $('#modUrl');
@@ -193,7 +198,7 @@
 
     $('#modGrid').innerHTML = list.map(function (m) {
       const catLabel = m.catLabel || CAT_LABELS[m.cat] || '模组';
-      const badge = m.downloadUrl ? '可下载' : '待补链接';
+      const badge = downloadHref(m.downloadUrl) ? '可下载' : '待补链接';
       const footLeft = m.downloads ? (m.author + ' · ' + Number(m.downloads).toLocaleString('zh-CN') + ' 次') : (m.author || '站长');
       const thumb = m.coverUrl
         ? '<div class="mod-thumb has-cover ' + esc(m.cat) + '"><img src="' + esc(m.coverUrl) + '" alt="' + esc(m.title) + ' 封面" loading="lazy"><span class="sample-tag">' + esc(badge) + '</span></div>'
@@ -222,8 +227,9 @@
     if (!m) return;
     const catLabel = m.catLabel || CAT_LABELS[m.cat] || '模组';
     const badge = '<span class="badge badge-ok">已上架</span>' + (isOwnerAuthor(m) ? ' <span class="badge badge-owner">站长发布</span>' : '');
-    const downloadBtn = m.downloadUrl
-      ? '<a class="btn btn-primary" href="' + esc(m.downloadUrl) + '" target="_blank" rel="noopener" data-dl="' + esc(m.id) + '">下载 ZIP</a>'
+    const cleanLink = downloadHref(m.downloadUrl);
+    const downloadBtn = cleanLink
+      ? '<a class="btn btn-primary" href="' + esc(cleanLink) + '" target="_blank" rel="noopener" data-dl="' + esc(m.id) + '">下载 ZIP</a>'
       : '<button class="btn btn-primary" disabled>下载链接待补</button>';
     const installedBtn = (m.fromCloud && cloudReady())
       ? '<button type="button" class="btn btn-outline" data-installed="' + esc(m.id) + '" data-version="' + esc(m.version || '') + '">标记为已装</button>'
@@ -484,7 +490,7 @@
       return '<div class="me-item">' +
         '<div><strong>' + esc(it.title) + '</strong><div class="muted" style="font-size:12px">已装 ' + esc(it.installedVersion) + (it.latestVersion ? ' · 最新 ' + esc(it.latestVersion) : '') + (it.author ? ' · ' + esc(it.author) : '') + '</div></div>' +
         (hasNew
-          ? '<button type="button" class="btn btn-primary btn-sm" data-update="' + esc(it.modId) + '" data-title="' + esc(it.title) + '" data-installed-ver="' + esc(it.installedVersion) + '" data-latest="' + esc(it.latestVersion) + '" data-url="' + esc(it.downloadUrl || '#') + '">覆盖更新</button>'
+          ? '<button type="button" class="btn btn-primary btn-sm" data-update="' + esc(it.modId) + '" data-title="' + esc(it.title) + '" data-installed-ver="' + esc(it.installedVersion) + '" data-latest="' + esc(it.latestVersion) + '" data-url="' + esc(downloadHref(it.downloadUrl) || '#') + '">覆盖更新</button>'
           : '<span class="badge badge-ok">已是最新</span>') +
       '</div>';
     }).join('');
@@ -559,7 +565,7 @@
       '<p>已安装 <code>' + esc(item.installedVersion || '旧版') + '</code> → 最新 <code>' + esc(item.latestVersion || '新版') + '</code></p>' +
       '<div class="update-prompt"><h3>覆盖更新，不用删除旧模组</h3>' +
       '<p>下载新版 ZIP 后交给 openOMSI 启动器，或直接覆盖原模组包；配置、存档与 OMSI 2 原版目录都不会被删除。</p>' +
-      '<div class="update-actions"><a class="btn btn-primary" href="' + esc(item.downloadUrl || '#upload') + '" target="_blank" rel="noopener">获取新版</a>' +
+      '<div class="update-actions"><a class="btn btn-primary" href="' + esc(downloadHref(item.downloadUrl) || '#upload') + '" target="_blank" rel="noopener">获取新版</a>' +
       '<button class="btn btn-outline" data-close-modal>稍后</button></div></div>';
     $('#modalBody').innerHTML = html;
     $('#modalBackdrop').hidden = false;

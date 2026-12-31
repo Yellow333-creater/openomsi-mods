@@ -226,7 +226,7 @@
       size: row.size || '',
       desc: row.desc || row['desc'] || '',
       deps: Array.isArray(row.deps) ? row.deps : [],
-      downloadUrl: row.download_url || (row.file_path ? publicUrl(row.file_path) : ''),
+      downloadUrl: cleanDownloadUrl(row.download_url) || (row.file_path ? publicUrl(row.file_path) : ''),
       filePath: row.file_path || '',
       coverUrl: row.cover_path ? publicUrl(row.cover_path) : (row.cover_url || ''),
       coverPath: row.cover_path || '',
@@ -468,7 +468,7 @@
             cat: m.cat || '',
             catLabel: m.cat_label || '模组',
             author: m.author || '',
-            downloadUrl: m.download_url || (m.file_path ? publicUrl(m.file_path) : '')
+            downloadUrl: cleanDownloadUrl(m.download_url) || (m.file_path ? publicUrl(m.file_path) : '')
           };
         });
       },
