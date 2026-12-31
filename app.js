@@ -34,7 +34,7 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, 3600);
   }
 
-  /** 从玩家粘贴的整段文字中找出并精简出第一个有效 http(s) 链接 */
+  /** 从玩家粘贴的整段文字中找出并精简出第一个有效 http(s) 链接；百度网盘自动补全提取码 */
   function extractCleanUrl(raw) {
     const s = String(raw || '').trim();
     if (!s) return { url: '', changed: false, count: 0 };
@@ -49,6 +49,10 @@
       try {
         const parsed = new URL(u);
         if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && parsed.hostname.indexOf('.') > 0) {
+          if (/^(pan|yun)\.baidu\.com$/i.test(parsed.hostname) && !parsed.searchParams.get('pwd')) {
+            const code = (s.match(/(?:提取码|密码|提取密码)\s*[:：]?\s*([a-z0-9]{4})\b/i) || [])[1];
+            if (code) u += (u.indexOf('?') < 0 ? '?pwd=' : '&pwd=') + code.toLowerCase();
+          }
           if (found.indexOf(u) < 0) found.push(u);
         }
       } catch (e) { /* 忽略无效片段 */ }
@@ -318,9 +322,20 @@
     const rawUrl = $('#modUrl').value.trim();
     const clean = extractCleanUrl(rawUrl);
     if (rawUrl && !clean.url) { toast('下载链接无效，请粘贴完整的 http(s) 链接'); return null; }
-    if (rawUrl && clean.url) {
-      $('#modUrl').value = clean.url;
-      if (urlCleaner) urlCleaner.refresh();
+    let downloadUrl = clean.url;
+    let desc = $('#modDesc').value.trim();
+    if (downloadUrl) {
+      let isPan = false;
+      try { isPan = /^(pan|yun)\.baidu\.com$/i.test(new URL(downloadUrl).hostname); } catch (e) {}
+      if (isPan && downloadUrl.indexOf('pwd=') < 0) {
+        const code = desc.match(/(?:提取码|密码)\s*[:：]?\s*([a-z0-9]{4})\b/i);
+        if (code) {
+          downloadUrl += (downloadUrl.indexOf('?') < 0 ? '?pwd=' : '&pwd=') + code[1].toLowerCase();
+          desc = desc.replace(code[0], '').replace(/^[\s，,。.·\-]+|[\s，,。.·\-]+$/g, '');
+          $('#modUrl').value = downloadUrl;
+          if (urlCleaner) urlCleaner.refresh();
+        }
+      }
     }
     return {
       id: 'mod-' + Date.now().toString(36),
@@ -333,9 +348,9 @@
       game: 'openOMSI',
       size: $('#modSize').value.trim() || (currentReport ? currentReport.sizeMB + ' MB' : ''),
       downloads: 0,
-      desc: $('#modDesc').value.trim(),
+      desc: desc,
       deps: deps,
-      downloadUrl: clean.url,
+      downloadUrl: downloadUrl,
       install: OPENOMSI_INSTALL
     };
   }

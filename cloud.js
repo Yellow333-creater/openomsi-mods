@@ -139,7 +139,7 @@
     }
   }
 
-  /** 从粘贴内容中提取并精简出第一个有效 http(s) 链接，防止多余文字写进下载按钮 */
+  /** 从粘贴内容中提取并精简出第一个有效 http(s) 链接；百度网盘自动补全提取码 */
   function cleanDownloadUrl(raw) {
     const s = String(raw || '').trim();
     if (!s) return '';
@@ -152,7 +152,13 @@
     if (/^www\./i.test(u)) u = 'https://' + u;
     try {
       const parsed = new URL(u);
-      if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && parsed.hostname.indexOf('.') > 0) return u;
+      if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && parsed.hostname.indexOf('.') > 0) {
+        if (/^(pan|yun)\.baidu\.com$/i.test(parsed.hostname) && !parsed.searchParams.get('pwd')) {
+          const code = (s.match(/(?:提取码|密码|提取密码)\s*[:：]?\s*([a-z0-9]{4})\b/i) || [])[1];
+          if (code) u += (u.indexOf('?') < 0 ? '?pwd=' : '&pwd=') + code.toLowerCase();
+        }
+        return u;
+      }
     } catch (e) { /* 保留原值 */ }
     return s;
   }

@@ -1,4 +1,4 @@
-const CACHE = 'omsi2-mods-shell-v10';
+const CACHE = 'omsi2-mods-shell-v11';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './analyzer.js',
   './supabase-config.js', './cloud.js', './mods.json', './manifest.webmanifest', './icon-192.png'
