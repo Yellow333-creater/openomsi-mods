@@ -139,6 +139,24 @@
     }
   }
 
+  /** 从粘贴内容中提取并精简出第一个有效 http(s) 链接，防止多余文字写进下载按钮 */
+  function cleanDownloadUrl(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    const m = s.match(/(?:https?:\/\/|www\.)[^\s<>"'`“”‘’（）()\[\]【】《》]+/i);
+    if (!m) return s; // 兼容非 http 的自定义链接
+    let u = m[0];
+    const cjk = u.search(/[\u3400-\u9fff]/);
+    if (cjk > 0) u = u.slice(0, cjk);
+    u = u.replace(/[.,;:!?。，、；：！？&]+$/, '');
+    if (/^www\./i.test(u)) u = 'https://' + u;
+    try {
+      const parsed = new URL(u);
+      if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && parsed.hostname.indexOf('.') > 0) return u;
+    } catch (e) { /* 保留原值 */ }
+    return s;
+  }
+
   function safeName(s) {
     // 保留中英文、数字与 . _ -，其余替换为下划线（用于存储路径与条目 id）
     let out = String(s || '');
@@ -332,7 +350,8 @@
         const user = session && session.user;
         if (!user || !user.id) throw notReady('LOGIN_REQUIRED', '请先登录后再发布模组');
         if (!entry || !entry.title) throw notReady('BAD_ENTRY', '请填写模组名称');
-        if (!file && !entry.downloadUrl) throw notReady('BAD_ENTRY', '请选择模组 ZIP 文件，或填写外部下载链接');
+        const downloadUrl = cleanDownloadUrl(entry.downloadUrl);
+        if (!file && !downloadUrl) throw notReady('BAD_ENTRY', '请选择模组 ZIP 文件，或填写外部下载链接');
         if (file && file.size > MAX_FILE_MB * 1024 * 1024) {
           throw notReady('TOO_LARGE', '文件超过 ' + MAX_FILE_MB + ' MB，请上传到蓝奏云 / GitHub Releases 后填写下载链接');
         }
@@ -370,7 +389,7 @@
           size: entry.size || (file ? (file.size / 1024 / 1024).toFixed(1) + ' MB' : ''),
           desc: entry.desc || '',
           deps: Array.isArray(entry.deps) ? entry.deps : [],
-          download_url: entry.downloadUrl || '',
+          download_url: downloadUrl,
           file_path: filePath,
           install: entry.install || '在 openOMSI 启动器 Mods 页 Choose archive 选中 ZIP，或放入 Mods 文件夹',
           status: 'published'
@@ -393,7 +412,7 @@
               mod_id: id,
               version: version,
               file_path: filePath,
-              download_url: entry.downloadUrl || '',
+              download_url: downloadUrl,
               size: row.size,
               changelog: entry.changelog || ''
             },

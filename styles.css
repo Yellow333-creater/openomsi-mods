@@ -178,6 +178,11 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(29,95,214,.2
 .check-row input { margin-top: 3px; }
 .form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .form-hint { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+.url-clean-box { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--ok-bg); }
+.url-clean-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.url-clean-text { font-size: 12px; color: var(--text); word-break: break-all; flex: 1 1 220px; }
+.url-clean-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.url-clean-note { margin: 8px 0 0; font-size: 12px; color: var(--ok); }
 
 .dropzone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1.5px dashed #b7c7dc; border-radius: 12px; background: #f8fbff; padding: 32px 18px; text-align: center; cursor: pointer; transition: background .15s, border-color .15s; }
 .dropzone:hover, .dropzone.dragover { background: #eef5ff; border-color: var(--blue); }

@@ -34,6 +34,71 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, 3600);
   }
 
+  /** 从玩家粘贴的整段文字中找出并精简出第一个有效 http(s) 链接 */
+  function extractCleanUrl(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return { url: '', changed: false, count: 0 };
+    const matches = s.match(/(?:https?:\/\/|www\.)[^\s<>"'`“”‘’（）()\[\]【】《》]+/gi) || [];
+    const found = [];
+    matches.forEach(function (m) {
+      let u = m;
+      const cjk = u.search(/[\u3400-\u9fff]/);
+      if (cjk > 0) u = u.slice(0, cjk);
+      u = u.replace(/[.,;:!?。，、；：！？&]+$/, '');
+      if (/^www\./i.test(u)) u = 'https://' + u;
+      try {
+        const parsed = new URL(u);
+        if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && parsed.hostname.indexOf('.') > 0) {
+          if (found.indexOf(u) < 0) found.push(u);
+        }
+      } catch (e) { /* 忽略无效片段 */ }
+    });
+    const url = found[0] || '';
+    return { url: url, changed: url !== s, count: found.length };
+  }
+
+  /** 实时显示精简后的链接，失焦时自动回填输入框 */
+  function bindUrlCleaner() {
+    const input = $('#modUrl');
+    const box = $('#urlCleanBox');
+    if (!input || !box) return { refresh: function () { return null; }, extract: extractCleanUrl };
+    const badge = $('#urlCleanBadge');
+    const text = $('#urlCleanText');
+    const apply = $('#urlCleanApplyBtn');
+    const test = $('#urlCleanTestLink');
+    const note = $('#urlCleanNote');
+
+    function refresh() {
+      const r = extractCleanUrl(input.value);
+      if (!r.url) { box.hidden = true; return r; }
+      box.hidden = false;
+      text.textContent = r.url;
+      test.href = r.url;
+      badge.textContent = r.changed ? '已自动识别' : '链接有效';
+      badge.className = 'badge ' + (r.changed ? 'badge-info' : 'badge-ok');
+      apply.hidden = !r.changed;
+      if (note) {
+        note.hidden = !r.changed;
+        note.textContent = r.changed
+          ? (r.count > 1 ? '检测到 ' + r.count + ' 个链接，已自动取第一个并去除多余文字。' : '已从粘贴内容中自动提取链接，去除了多余文字。')
+          : '';
+      }
+      return r;
+    }
+
+    input.addEventListener('input', refresh);
+    input.addEventListener('blur', function () {
+      const r = refresh();
+      if (r.changed && r.url) { input.value = r.url; refresh(); }
+    });
+    apply.addEventListener('click', function () {
+      const r = refresh();
+      if (r.url) { input.value = r.url; refresh(); toast('已采用精简链接'); }
+    });
+    return { refresh: refresh, extract: extractCleanUrl };
+  }
+  let urlCleaner = null;
+
   function navigate(view) {
     $$('.view').forEach(function (v) { v.classList.toggle('active', v.id === 'view-' + view); });
     $$('.main-nav a, .mobile-tabs a').forEach(function (a) { a.classList.toggle('active', a.dataset.nav === view); });
@@ -250,6 +315,13 @@
     if (!$('#licenseCheck').checked) { toast('请先确认发布授权与版权声明'); return null; }
     const cat = $('#modCat').value;
     const deps = $('#modDeps').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    const rawUrl = $('#modUrl').value.trim();
+    const clean = extractCleanUrl(rawUrl);
+    if (rawUrl && !clean.url) { toast('下载链接无效，请粘贴完整的 http(s) 链接'); return null; }
+    if (rawUrl && clean.url) {
+      $('#modUrl').value = clean.url;
+      if (urlCleaner) urlCleaner.refresh();
+    }
     return {
       id: 'mod-' + Date.now().toString(36),
       sample: false,
@@ -263,7 +335,7 @@
       downloads: 0,
       desc: $('#modDesc').value.trim(),
       deps: deps,
-      downloadUrl: $('#modUrl').value.trim(),
+      downloadUrl: clean.url,
       install: OPENOMSI_INSTALL
     };
   }
@@ -617,8 +689,10 @@
     });
     $('#coverRemoveBtn').addEventListener('click', function () { resetCover(); });
 
+    urlCleaner = bindUrlCleaner();
     $('#uploadForm').addEventListener('submit', function (e) {
       e.preventDefault();
+      const rawLink = $('#modUrl').value.trim();
       const entry = buildEntry();
       if (!entry) return;
       lastEntry = entry;
@@ -637,7 +711,10 @@
         hint.textContent = '当前未接入云端：请先在 supabase-config.js 填入 Supabase 配置后再发布。';
       }
       $('#entryCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      toast(cloudReady() ? '已生成上架条目，登录后可发布到云端' : '已生成上架条目（云端未接入，暂不能发布）');
+      const wasCleaned = rawLink && rawLink !== entry.downloadUrl;
+      toast(wasCleaned
+        ? '已自动精简下载链接并生成上架条目'
+        : (cloudReady() ? '已生成上架条目，登录后可发布到云端' : '已生成上架条目（云端未接入，暂不能发布）'));
     });
     $('#publishCloudBtn').addEventListener('click', async function () {
       const C = cloud();
@@ -682,6 +759,7 @@
       $('#reportCard').hidden = true;
       $('#entryCard').hidden = true;
       $('#cloudPublishActions').hidden = true;
+      $('#urlCleanBox').hidden = true;
       $('#formHint').textContent = '选择 ZIP 后即可查看本地体检报告。';
     });
 
