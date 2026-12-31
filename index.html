@@ -2,6 +2,20 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // 停用旧版离线缓存，防止缓存优先的旧 Service Worker 一直返回修复前的脚本
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        rs.forEach(function (r) { r.unregister().catch(function () {}); });
+      }).catch(function () {});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) {
+        Promise.all(ks.filter(function (k) { return k.indexOf('omsi2-mods') === 0; })
+          .map(function (k) { return caches.delete(k); }));
+      }).catch(function () {});
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#12263f">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -100,7 +114,7 @@
   <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <header class="site-header">
@@ -492,18 +506,9 @@
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="analyzer.js?v=12"></script>
-  <script src="supabase-config.js?v=12"></script>
-  <script src="cloud.js?v=12"></script>
-  <script src="app.js?v=12"></script>
-  <script>
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
-          try { reg.update(); } catch (e) {}
-        }).catch(function () {});
-      });
-    }
-  </script>
+  <script src="analyzer.js?v=13"></script>
+  <script src="supabase-config.js?v=13"></script>
+  <script src="cloud.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
